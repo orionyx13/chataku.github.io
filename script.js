@@ -117,11 +117,16 @@ faceBack.add(textPlane('A LITTLE MEMORY ♡','#ad7b98',1.8,-1.48,35));
 const eyelet=new THREE.Mesh(new THREE.TorusGeometry(.12,.025,10,24),gold);eyelet.position.set(0,1.08,.13);cardPivot.add(eyelet);
 
 let dragging=false,dragMode='none',startY=0,lastY=0,startX=0,lastX=0,moved=false,downAt=0;
-let pullTarget=0,rotTarget=0,rotXTarget=0,flipped=false,velocity=0;
+let pull=0, pullVelocity=0, pullTarget=0;
+let rotTarget=0,rotXTarget=0,flipped=false;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
 renderer.domElement.addEventListener('pointerdown',e=>{
   dragging=true;moved=false;downAt=performance.now();startY=lastY=e.clientY;startX=lastX=e.clientX;
-  dragMode=(e.clientY<stage.getBoundingClientRect().top+stage.clientHeight*.43)?'card':'pull';
+  // Lower half is the card; upper half is the hanging strap.
+  const rect=stage.getBoundingClientRect();
+  const localY=(e.clientY-rect.top)/rect.height;
+  dragMode=localY<.52?'pull':'card';
   renderer.domElement.setPointerCapture(e.pointerId);
 });
 renderer.domElement.addEventListener('pointermove',e=>{
@@ -129,19 +134,22 @@ renderer.domElement.addEventListener('pointermove',e=>{
   const dx=e.clientX-lastX,dy=e.clientY-lastY;
   if(Math.abs(e.clientX-startX)+Math.abs(e.clientY-startY)>6)moved=true;
   if(dragMode==='pull'){
-    pullTarget=clamp(pullTarget-dy*.012,0,2.0);
-    velocity=-dy*.012;
+    // Follow the pointer continuously; no short fixed pull distance.
+    pull=Math.max(0,Math.min(4.2,pull+dy*.014));
+    pullVelocity=dy*.014*18;
   }else{
-    rotTarget+=dx*.012;rotXTarget=clamp(rotXTarget+dy*.006,-.35,.35);
+    rotTarget+=dx*.012;
+    rotXTarget=clamp(rotXTarget+dy*.006,-.38,.38);
   }
   lastX=e.clientX;lastY=e.clientY;
 });
 function release(){
-  if(!dragging)return;dragging=false;
+  if(!dragging)return;
+  dragging=false;
   if(!moved&&performance.now()-downAt<420&&dragMode==='card'){
-    flipped=!flipped;rotTarget=flipped?Math.PI:0;
+    flipped=!flipped;
+    rotTarget=flipped?Math.PI:0;
   }
-  if(dragMode==='pull')velocity=0;
 }
 renderer.domElement.addEventListener('pointerup',release);
 renderer.domElement.addEventListener('pointercancel',release);
@@ -153,25 +161,36 @@ function resize(){
 window.addEventListener('resize',resize);resize();
 const loading=document.querySelector('.loading');if(loading)loading.remove();
 const clock=new THREE.Clock();
+let previousTime=performance.now();
 function animate(){
   requestAnimationFrame(animate);
-  const t=performance.now()*.001;
+  const now=performance.now();
+  const dt=Math.min((now-previousTime)/1000,.035);
+  previousTime=now;
+
+  // Elastic retractable cord: stretches while held, then bounces and settles on release.
   if(!dragging){
-    pullTarget+=(0-pullTarget)*.045; // retract smoothly after release
-    rotXTarget*=.97;
+    const spring=34;
+    const damping=7.2;
+    const acceleration=(-spring*pull)-(damping*pullVelocity);
+    pullVelocity+=acceleration*dt;
+    pull+=pullVelocity*dt;
+    if(pull<0){pull=0;pullVelocity=Math.abs(pullVelocity)*.28;}
+    if(pull<.002&&Math.abs(pullVelocity)<.025){pull=0;pullVelocity=0;}
   }
-  const nextPull=THREE.MathUtils.damp(pull,pullTarget,dragging?14:5,clock.getDelta());
-  if(Math.abs(nextPull-pull)>.008){pull=nextPull;rebuildStrap();}
-  const sway=Math.sin(t*2.1)*.025 + (dragging?0:Math.sin(t*4.2)*.012);
-  rig.rotation.z+=(sway-rig.rotation.z)*.06;
+
+  rebuildStrap();
+  const t=now*.001;
+  const sway=Math.sin(t*2.1)*.025 + Math.sin(t*4.2)*.012;
+  rig.rotation.z+=(sway-rig.rotation.z)*.07;
   rig.rotation.x+=(rotXTarget-rig.rotation.x)*.08;
   cardPivot.rotation.y+=(rotTarget-cardPivot.rotation.y)*.1;
   cardPivot.rotation.x+=(-rotXTarget*.35-cardPivot.rotation.x)*.08;
-  // Card follows the end of the extended lanyard.
-  cardPivot.position.y=-pull*.82 + Math.sin(t*2)*.025;
+
+  // Pull moves the card downward while the strap lengthens.
+  cardPivot.position.y=-pull;
   hook.position.y=1.28-pull;
   clip.position.y=1.08-pull;
-  card.position.y=-.62;
   renderer.render(scene,camera);
 }
 animate();

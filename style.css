@@ -21,3 +21,6 @@ h1{display:flex;flex-direction:column;margin:22px 0 18px;font-size:clamp(58px,8.
 footer{padding:28px;text-align:center;border-top:1px solid #f0dce7;color:#a88c9d;font-size:10px}footer b{color:#e27eaa}
 @media(max-width:760px){.navbar{width:calc(100% - 36px);height:66px}nav{gap:13px}nav a{font-size:10px}.hello{display:none}.hero{width:calc(100% - 38px);grid-template-columns:1fr;gap:18px;padding:55px 0 45px}.intro{padding:0;text-align:center}.eyebrow{font-size:9px}h1{align-items:center;font-size:clamp(58px,16vw,88px);letter-spacing:-4px}.description{margin-left:auto;margin-right:auto}.tags,.buttons{justify-content:center}#card-stage{height:460px;max-width:460px}.badge-area{margin-top:10px}}
 @media(max-width:390px){nav{gap:9px}nav a{font-size:9px}#card-stage{height:410px}}
+der(scene,camera);
+}
+animate();

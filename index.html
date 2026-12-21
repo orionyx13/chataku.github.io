@@ -3,69 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#fff0f6">
-  <title>My Little ID — Portfolio</title>
+  <meta name="theme-color" content="#fff4f9">
+  <title>My Little ID</title>
   <link rel="stylesheet" href="style.css">
   <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
-      }
-    }
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
   </script>
 </head>
 <body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
-
   <header class="navbar">
-    <a class="brand" href="#"><span class="brand-mark">✿</span> my little space</a>
-    <nav>
-      <a class="active" href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#works">Works</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <span class="nav-pill">♡ hello there</span>
+    <a class="brand" href="#"><span>✿</span> my little space</a>
+    <nav><a class="active" href="#home">Home</a><a href="#about">About</a><a href="#works">Works</a><a href="#contact">Contact</a></nav>
+    <div class="hello">♡ hello there</div>
   </header>
 
   <main id="home" class="hero">
     <section class="intro">
-      <p class="eyebrow"><span></span> HALO, AKU ADALAH</p>
-      <h1><span class="solid-name">YOUR NAME</span><span class="outline-name">CREATIVE</span></h1>
-      <p class="role">Seorang <strong>Creative Girl</strong> yang suka membuat hal-hal indah.</p>
-      <p class="description">Selamat datang di ruang kecilku! Aku senang mengeksplorasi ide, desain, dan berbagai hal kreatif. Yuk, kenalan lebih dekat.</p>
-      <div class="mini-info">
-        <span>✧ Indonesia</span>
-        <span>♡ Open to connect</span>
-      </div>
-      <div class="actions">
-        <a class="primary-btn" href="#works">Lihat Karyaku <span>↗</span></a>
-        <a class="secondary-btn" href="#contact">Hubungi Aku</a>
-      </div>
+      <p class="eyebrow"><i></i> HALO, KENALAN YUK!</p>
+      <h1><span>YOUR NAME</span><em>CREATIVE</em></h1>
+      <p class="role">Seorang <b>Creative Girl</b> yang suka membuat hal-hal indah.</p>
+      <p class="description">Selamat datang di ruang kecilku. Aku senang mengeksplorasi ide, desain, dan berbagai hal kreatif. Yuk, kenalan lebih dekat!</p>
+      <div class="tags"><span>✧ Indonesia</span><span>♡ Open to connect</span></div>
+      <div class="buttons"><a class="primary" href="#works">Lihat Karyaku ↗</a><a class="secondary" href="#contact">Hubungi Aku</a></div>
     </section>
 
-    <section class="badge-area" aria-label="Kartu identitas 3D interaktif">
-      <div class="badge-caption"><span class="sparkle">✧</span> MY LITTLE ID CARD <span class="sparkle">✧</span></div>
-      <div id="card-stage">
-        <div class="loading-note">Menyiapkan kartu 3D…</div>
-      </div>
-      <p class="hint"><span>↔</span> Tarik kartu untuk mengayunkannya <b>·</b> Klik untuk melihat belakang</p>
+    <section class="badge-area">
+      <div class="badge-title">✧ MY LITTLE ID CARD ✧</div>
+      <div id="card-stage"><div class="loading">Menyiapkan kartu 3D…</div></div>
+      <p class="hint">↓ Tarik ujung tali ke bawah untuk memanjangkan <span>·</span> Klik kartu untuk membalik</p>
     </section>
   </main>
 
-  <section id="about" class="lower-section">
-    <span class="section-kicker">A LITTLE ABOUT ME</span>
-    <h2>Small things, <em>big dreams.</em></h2>
-    <p>Bagian ini bisa kamu isi dengan cerita singkat tentang dirimu.</p>
-  </section>
-  <section id="works" class="lower-section">
-    <span class="section-kicker">MY CREATIONS</span>
-    <h2>Things I have <em>made.</em></h2>
-    <p>Tambahkan karya, project, atau aktivitas favoritmu di sini.</p>
-  </section>
-  <footer id="contact">Made with <span>♥</span> and a little sparkle · 2026</footer>
-
+  <section id="about" class="extra"><small>A LITTLE ABOUT ME</small><h2>Small things, <i>big dreams.</i></h2><p>Isi bagian ini dengan cerita singkat tentang dirimu.</p></section>
+  <section id="works" class="extra"><small>MY CREATIONS</small><h2>Things I have <i>made.</i></h2><p>Tambahkan karya dan project favoritmu di sini.</p></section>
+  <footer id="contact">Made with <b>♥</b> and a little sparkle · 2026</footer>
   <script type="module" src="script.js"></script>
 </body>
 </html>

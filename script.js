@@ -42,13 +42,13 @@ const enamelMat = new THREE.MeshPhysicalMaterial({color:COLORS.enamel, roughness
 const discMat = new THREE.MeshPhysicalMaterial({color:COLORS.disc, roughness:.3, clearcoat:1});
 
 // ---- pin di atas ----
-const top = new THREE.Group();
+const pin = new THREE.Group();
 const disc = new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,.16,40), discMat);
 disc.rotation.x = Math.PI/2;
 const rim = new THREE.Mesh(new THREE.TorusGeometry(.42,.05,12,40), metalMat);
-top.add(disc, rim);
-top.position.set(0, ANCHOR_Y+.1, 0);
-scene.add(top);
+pin.add(disc, rim);
+pin.position.set(0, ANCHOR_Y+.1, 0);
+scene.add(pin);
 
 // ---- rantai ----
 const linkGeo = new THREE.TorusGeometry(.17,.045,10,22);
@@ -134,7 +134,7 @@ function step(dt){
 }
 
 function draw(){
-  top.position.x = 0;
+  pin.position.x = 0;
   for(let i=0;i<LINKS;i++){
     const a=P[i], b=P[i+1];
     const m = links[i];
